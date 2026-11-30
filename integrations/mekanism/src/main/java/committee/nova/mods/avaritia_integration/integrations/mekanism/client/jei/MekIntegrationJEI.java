@@ -1,6 +1,7 @@
 package committee.nova.mods.avaritia_integration.integrations.mekanism.client.jei;
 
 import committee.nova.mods.avaritia_integration.AvaritiaIntegration;
+import committee.nova.mods.avaritia_integration.api.load.IntegrationLoadApi;
 import committee.nova.mods.avaritia_integration.integrations.mekanism.client.jei.machine.ChemicalStackToItemStackRecipeCategory;
 import committee.nova.mods.avaritia_integration.integrations.mekanism.client.recipe_viewer.MekIntegrationRecipeViewerTypes;
 import committee.nova.mods.avaritia_integration.integrations.mekanism.common.recipe.MekIntegrationRecipeType;
@@ -27,7 +28,7 @@ public class MekIntegrationJEI implements IModPlugin {
     }
 
     private static boolean shouldLoad() {
-        return committee.nova.mods.avaritia_integration.api.load.IntegrationLoadApi
+        return IntegrationLoadApi
                 .shouldLoad("avaritia_integration_mekanism") && !Mekanism.hooks.emi.isLoaded();
     }
 
