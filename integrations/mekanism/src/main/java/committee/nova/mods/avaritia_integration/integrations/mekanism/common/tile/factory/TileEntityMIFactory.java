@@ -5,6 +5,7 @@ import committee.nova.mods.avaritia_integration.integrations.mekanism.common.con
 import committee.nova.mods.avaritia_integration.integrations.mekanism.common.content.blocktype.MekIntegrationFactoryType;
 import committee.nova.mods.avaritia_integration.integrations.mekanism.common.registries.MekIntegrationBlocks;
 
+import lombok.Getter;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -99,6 +100,7 @@ public abstract class TileEntityMIFactory<RECIPE extends MekanismRecipe<?>> exte
     @NotNull
     protected final MekIntegrationFactoryType type;
 
+    @Getter
     protected MachineEnergyContainer<TileEntityMIFactory<?>> energyContainer;
 
     protected final List<IInventorySlot> outputItemSlots;
@@ -310,7 +312,6 @@ public abstract class TileEntityMIFactory<RECIPE extends MekanismRecipe<?>> exte
         return sorting;
     }
 
-    @NotNull
     @ComputerMethod(nameOverride = "getEnergyUsage", methodDescription = ComputerConstants.DESCRIPTION_GET_ENERGY_USAGE)
     public long getLastUsage() {
         return lastUsage;
@@ -392,10 +393,6 @@ public abstract class TileEntityMIFactory<RECIPE extends MekanismRecipe<?>> exte
 
     public boolean hasSecondaryResourceBar() {
         return false;
-    }
-
-    public MachineEnergyContainer<TileEntityMIFactory<?>> getEnergyContainer() {
-        return energyContainer;
     }
 
     @Override
